@@ -1,0 +1,7 @@
+# CI(또는 실습에서는 사람)가 바꾸는 값은 image.tag 한 줄뿐이다.
+image:
+  repository: nginx
+  tag: "1.27-alpine"
+
+replicaCount: 1
+containerPort: 80
