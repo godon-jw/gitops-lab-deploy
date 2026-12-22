@@ -1,0 +1,20 @@
+# Argo CD Application: "gitops-lab-deploy의 hello/dev를 → 로컬 클러스터 namespace hello에 반영"
+# automated: {}는 회사 dev 앱과 같은 설정이다(자동 Sync, prune·selfHeal은 꺼짐).
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: dev-hello
+  namespace: argocd
+spec:
+  project: default
+  source:
+    repoURL: https://github.com/godon-jw/gitops-lab-deploy.git
+    targetRevision: main
+    path: hello/dev
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: hello
+  syncPolicy:
+    automated: {}
+    syncOptions:
+      - CreateNamespace=true
