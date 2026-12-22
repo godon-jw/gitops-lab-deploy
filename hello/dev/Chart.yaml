@@ -1,5 +1,9 @@
 apiVersion: v2
 name: dev-hello
-description: GitOps 실습용 chart (devops-deploy-dt의 partners-center-*/dev 역할)
+description: GitOps 실습용 서비스 chart (devops-deploy-dt의 partners-center-*/dev 역할)
 type: application
 version: 0.1.0
+dependencies:
+  - name: lab-common
+    version: "0.1.0"
+    repository: "oci://ghcr.io/godon-jw/charts"
